@@ -1,0 +1,10 @@
+<!-- Dumbbell. Single colour with transparency: the system tints it on the watch face. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M2,10h2v4h-2z M5,7h3v10h-3z M8,11h8v2h-8z M16,7h3v10h-3z M20,10h2v4h-2z" />
+</vector>
