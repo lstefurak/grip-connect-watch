@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -84,13 +85,23 @@ class AndroidForceBoard(
     override fun stop() {
         scanJob?.cancel()
         val g = gatt ?: run { _state.value = LinkState.IDLE; return }
+        // viewModelScope is already cancelled by the time onCleared() stops us, so a launch
+        // would never run and the board would stay connected. Skip the IDLE write and drop it.
+        if (!scope.isActive) {
+            dropLink(g)
+            return
+        }
         scope.launch {
             runCatching { writeChar(g, ForceBoard.WEIGHT_SERVICE, ForceBoard.DEVICE_MODE, ForceBoard.Mode.IDLE.payload()) }
-            g.disconnect()
-            g.close()
-            gatt = null
-            _state.value = LinkState.IDLE
+            dropLink(g)
         }
+    }
+
+    private fun dropLink(g: BluetoothGatt) {
+        g.disconnect()
+        g.close()
+        gatt = null
+        _state.value = LinkState.IDLE
     }
 
     override fun hardwareTare(): Boolean {
