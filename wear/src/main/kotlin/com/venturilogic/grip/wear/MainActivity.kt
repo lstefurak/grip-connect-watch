@@ -49,10 +49,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val BLE_PERMISSIONS = arrayOf(
+private val PERMISSIONS = arrayOf(
     Manifest.permission.BLUETOOTH_SCAN,
     Manifest.permission.BLUETOOTH_CONNECT,
     Manifest.permission.ACCESS_FINE_LOCATION,
+    // Optional: without it there is no way back to the readout from the watch face.
+    Manifest.permission.POST_NOTIFICATIONS,
 )
 
 @Composable
@@ -72,7 +74,7 @@ private fun App(vm: LiveViewModel = viewModel()) {
         if (device == null) {
             PickerScreen(denied) { kind ->
                 pending = kind
-                launcher.launch(BLE_PERMISSIONS)
+                launcher.launch(PERMISSIONS)
             }
         } else {
             BackHandler { vm.disconnect() }

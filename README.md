@@ -51,6 +51,12 @@ Pick a device, then tap **Tare** with nothing on the sensor.
 
 Tap the big number to cycle kg → lbs → N. **Reset** clears peak and mean between reps.
 
+Readings continue with your wrist down or another app in front:
+- **Wear OS** runs a foreground service, with an icon on the watch face that leads back to the readout.
+- **watchOS** runs a workout session, so it asks for Health access. No workout is saved. Without access, readings stop when your wrist goes down.
+
+If nothing streams for 2 minutes, the app lets the watch sleep. Leaving the readout ends it at once.
+
 ## Protocol notes
 
 - **Force Board samples** are integer lbs, `b0 * 32768 + b1 * 256 + b2`, 1–6 per notification. That multiplier is straight from PitchSix's [public API](https://pitchsix.com/pages/downloads). Modes written to the Device Mode characteristic are `0x04` stream, `0x05` tare, `0x06` quick start and `0x07` idle.
@@ -64,9 +70,7 @@ Tap the big number to cycle kg → lbs → N. **Reset** clears peak and mean bet
 
 ## Status / next steps
 
-- [ ] Verify all three devices on real hardware. Unconfirmed: the WH-C06 status nibbles (stable / unit), and the Progressor's samples per notification and behaviour after a tare.
-- [ ] Wear OS: foreground service + Ongoing Activity so streaming survives the app leaving the foreground.
-- [ ] watchOS: run inside an `HKWorkoutSession` to keep the app alive with wrist down.
+- [ ] Verify all three devices on real hardware ([checklist](docs/device-testing.md)). Unconfirmed: whether the WH-C06 can be read with the wrist down, the WH-C06 status nibbles (stable / unit), and the Progressor's samples per notification and behaviour after a tare.
 - [ ] Session history + CSV export (upstream has `download()`).
 - [ ] Port more devices from upstream. The Progressor is done; Entralpi is the next easiest (notify only, one big-endian uint16 of hundredths of a kg per notification, no commands).
 

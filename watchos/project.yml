@@ -24,11 +24,16 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.venturilogic.grip.watch
+        # Info.plist only holds what has no INFOPLIST_KEY_ setting; Xcode merges the two.
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: GripWatch.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: Grip Connect
         INFOPLIST_KEY_WKApplication: YES
         INFOPLIST_KEY_WKWatchOnly: YES
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Connects to your Force Board, Progressor or WH-C06 to show live pull force.
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: Runs as a workout so readings continue with your wrist down. No workout is saved.
+        INFOPLIST_KEY_NSHealthShareUsageDescription: Grip Connect does not read your health data.
         SWIFT_VERSION: "5.9"
         # Kotlin/Native static frameworks need these at link time.
         OTHER_LDFLAGS: "$(inherited) -lc++"

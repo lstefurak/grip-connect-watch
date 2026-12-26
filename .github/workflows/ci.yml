@@ -39,4 +39,10 @@ jobs:
           cd watchos && xcodegen
           xcodebuild -project GripWatch.xcodeproj -scheme GripWatch \
             -destination 'generic/platform=watchOS Simulator' \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO build
+      # Without this mode the app builds fine but can't read with the wrist down.
+      - name: Check background mode
+        run: |
+          plutil -extract WKBackgroundModes json -o - \
+            watchos/build/Build/Products/Debug-watchsimulator/GripWatch.app/Info.plist | grep workout-processing

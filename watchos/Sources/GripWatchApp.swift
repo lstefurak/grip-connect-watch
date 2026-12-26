@@ -22,8 +22,15 @@ struct PickerView: View {
     @ObservedObject var vm: WatchViewModel
 
     var body: some View {
-        List(DeviceKind.allCases) { kind in
-            Button(kind.rawValue) { vm.connect(kind) }
+        List {
+            ForEach(DeviceKind.allCases) { kind in
+                Button(kind.rawValue) { vm.connect(kind) }
+            }
+            if vm.healthAccessDenied {
+                Text("Readings stop when your wrist is down. To keep them going, allow Health access in Settings.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
         .navigationTitle("Connect")
     }
